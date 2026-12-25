@@ -150,6 +150,7 @@ class Component extends DCLogic {
       let preview;
       if (v.frame) {
         if (S.pw === 'all') { const ws = [1440, 768, 375], sc = Math.min(1, (avail - 32) / ws.reduce((a, b) => a + b, 0)); preview = React.createElement('div', { style: { display: 'flex', gap: '16px', alignItems: 'flex-start', overflow: 'hidden' } }, ws.map(W => this.frame(L, v.html, key, W, sc, W + 'px'))); }
+        else if (v.fw) { const W = v.fw, sc = Math.min(1, avail / W); preview = React.createElement('div', { style: { display: 'flex', justifyContent: 'center' } }, this.frame(L, v.html, key, W, sc, W + 'px (fixed)')); }
         else { const W = S.pw === 'fill' ? Math.round(avail) : +S.pw, sc = Math.min(1, avail / W); preview = React.createElement('div', { style: { display: 'flex', justifyContent: 'center' } }, this.frame(L, v.html, key, W, sc, S.pw === 'fill' ? '' : W + 'px' + (sc < 1 ? ' · shown at ' + Math.round(sc * 100) + '%' : ''))); }
       } else preview = React.createElement('div', { key: key, className: 'aw-root', dangerouslySetInnerHTML: { __html: v.html } });
       const hasCode = !!v.frame || !!(v.code && v.code.trim());
