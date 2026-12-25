@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Avistar Website Design System</title><meta name="description" content="Tokens, components, sections and every page of avistar.ai, with code and previews at every screen size."><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<script src="ds/web-lib.js?v=2"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Zen+Dots&display=swap" rel="stylesheet">
+<style>:root{--bg:#0B0B0C;--c0:#0F0F11;--c1:#121214;--c2:#141416;--c3:#18181B;--b0:#1E1E21;--b1:#232326;--b3:#2A2A2E;--b4:#3A3A40;--t4:#5A5955;--t3:#7A7874;--t2:#A3A19C;--t1:#D9D7D2;--t0:#F2F2F0;--ion:#1FDDFF;--cta:#FF4B1F;--hdr:rgba(11,11,12,.86);color-scheme:dark}:root[data-theme="light"]{--bg:#F4F2EE;--c0:#FFFFFF;--c1:#FAF9F7;--c2:#F3F1ED;--c3:#EDEBE7;--b0:#E6E4E0;--b1:#DFDDD9;--b3:#D4D2CE;--b4:#BDBBB7;--t4:#6E6C68;--t3:#5E5D59;--t2:#454440;--t1:#2A2A2C;--t0:#141414;--ion:#006A82;--cta:#141414;--hdr:rgba(244,242,238,.86);color-scheme:light}html,body{margin:0;background:var(--bg);color:var(--t0);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}*{box-sizing:border-box}a{color:var(--t0)}a:hover{color:var(--ion)}input,button{font:inherit}img{max-width:100%}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--b0);border-radius:10px}</style>
+</helmet>
+<template id="__bundler_thumbnail" data-bg-color="#0B0B0C"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#FF4B1F"></stop><stop offset="1" stop-color="#1FDDFF"></stop></linearGradient></defs><rect width="100" height="100" fill="#0B0B0C"></rect><rect x="30" y="30" width="18" height="18" rx="4" fill="url(#tg)"></rect><rect x="52" y="30" width="18" height="18" rx="4" fill="#2A2A2E"></rect><rect x="30" y="52" width="18" height="18" rx="4" fill="#2A2A2E"></rect><rect x="52" y="52" width="18" height="18" rx="4" fill="url(#tg)"></rect></svg></template>
+<div style="min-height:100vh;min-height:100dvh;display:flex;flex-direction:{{ shellDir }};background:var(--bg);color:var(--t0)">
+
+<sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+  <header style="position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:8px;min-height:56px;padding:6px clamp(1rem,4vw,2rem);border-bottom:1px solid var(--b0);background:var(--hdr);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)">
+    <button onClick="{{ openNav }}" aria-label="Open menu" aria-expanded="{{ navOpen }}" style="width:44px;height:44px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:10px;border:1px solid var(--b0);background:var(--c0);color:var(--t0);cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+    <span style="flex:1;min-width:0;display:flex;align-items:center;gap:8px"><img src="assets/mark-shape2.svg" alt="Avistar" style="width:24px;height:22px;flex-shrink:0"><span style="font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ page.label }}</span></span>
+    <button onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}" style="width:44px;height:44px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:10px;border:1px solid var(--b0);background:var(--c0);color:var(--t2);cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></button>
+  </header>
+</sc-if>
+<sc-if value="{{ scrim }}" hint-placeholder-val="{{ false }}"><div onClick="{{ closeNav }}" style="position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.5)"></div></sc-if>
+
+<aside style="position:{{ sb.pos }};top:0;left:0;z-index:60;width:{{ sb.w }};flex-shrink:0;height:100vh;height:100dvh;display:flex;flex-direction:column;border-right:1px solid var(--b0);background:var(--bg);transform:{{ sb.tf }};box-shadow:{{ sb.sh }};transition:transform .28s cubic-bezier(.3,.7,.4,1)">
+  <div style="display:flex;align-items:center;gap:10px;min-height:64px;padding:0 12px 0 20px;border-bottom:1px solid var(--b0);flex-shrink:0"><img src="assets/mark-shape2.svg" alt="Avistar" style="width:26px;height:23px;display:block;flex-shrink:0"><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:600;letter-spacing:-0.01em">Avistar Website</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--t3)">DESIGN SYSTEM · v{{ ver }}</span></span><sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}"><button onClick="{{ closeNav }}" aria-label="Close menu" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;border-radius:10px;background:transparent;color:var(--t2);cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></sc-if></div>
+  <div style="padding:12px 12px 4px;flex-shrink:0"><input value="{{ q }}" onInput="{{ onQ }}" placeholder="Filter…" aria-label="Filter pages" style="width:100%;height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--b3);background:var(--c1);color:var(--t0);font-size:14px;outline:none"></div>
+  <nav style="flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 12px 40px">
+    <sc-for list="{{ nav }}" as="g" hint-placeholder-count="5">
+      <button onClick="{{ g.toggle }}" aria-expanded="{{ g.open }}" style="display:flex;align-items:center;gap:10px;width:100%;min-height:44px;margin-top:6px;padding:0 10px;border:0;background:transparent;color:var(--t3);font-size:12px;font-weight:600;cursor:pointer;text-align:left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="{{ g.ic }}"></path></svg><span style="flex:1">{{ g.label }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:400;color:var(--t4)">{{ g.count }}</span></button>
+      <sc-if value="{{ g.open }}" hint-placeholder-val="{{ true }}">
+        <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="6"><button onClick="{{ it.go }}" aria-current="{{ it.cur }}" style="display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin-bottom:2px;padding:0 10px 0 36px;border:0;border-radius:10px;background:{{ it.bg }};box-shadow:{{ it.sh }};color:{{ it.fg }};font-size:13px;font-weight:{{ it.fw }};cursor:pointer;text-align:left" style-hover="background:var(--c2);color:var(--t0)"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ it.label }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--t4)">{{ it.count }}</span></button></sc-for>
+      </sc-if>
+    </sc-for>
+  </nav>
+  <div style="display:flex;flex-direction:column;gap:2px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--b0);flex-shrink:0">
+    <button onClick="{{ dlTokens }}" style="display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--t2);font-size:13px;cursor:pointer;text-align:left" style-hover="background:var(--c2);color:var(--t0)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"></path></svg>tokens.css</button>
+    <button onClick="{{ dlComponents }}" style="display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--t2);font-size:13px;cursor:pointer;text-align:left" style-hover="background:var(--c2);color:var(--t0)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"></path></svg>components.css</button>
+    <button onClick="{{ dlJson }}" style="display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--t2);font-size:13px;cursor:pointer;text-align:left" style-hover="background:var(--c2);color:var(--t0)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"></path></svg>tokens.json</button>
+    <button onClick="{{ toggleTheme }}" style="display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--t2);font-size:13px;cursor:pointer;text-align:left" style-hover="background:var(--c2);color:var(--t0)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>{{ themeLabel }}</button>
+  </div>
+</aside>
+
+<main style="flex:1;min-width:0;width:100%;max-width:1180px;margin:0 auto;padding:clamp(1.25rem,4vw,2.5rem) clamp(1rem,4vw,3rem) clamp(4rem,10vw,7.5rem);display:flex;flex-direction:column;gap:clamp(1.25rem,3vw,2rem)">
+  <header style="display:flex;flex-direction:column;gap:clamp(.5rem,1.5vw,.75rem);padding-bottom:clamp(1.25rem,3vw,1.75rem);border-bottom:1px solid var(--b0)">
+    <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--t3)">{{ page.group }} · {{ page.count }}</span>
+    <h1 style="margin:0;font-size:clamp(28px,6vw,48px);font-weight:600;letter-spacing:-0.04em;line-height:1.02;overflow-wrap:anywhere">{{ page.label }}</h1>
+    <p style="margin:0;max-width:70ch;font-size:clamp(14px,1.6vw,15px);line-height:1.55;color:var(--t2);text-wrap:pretty">{{ page.desc }}</p>
+    <sc-if value="{{ hasFrames }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:6px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--t4)">SCREEN WIDTH</span>
+        <div role="group" aria-label="Preview width" style="display:flex;flex-wrap:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none;gap:2px;padding:3px;border-radius:999px;border:1px solid var(--b3);background:var(--c1)"><sc-for list="{{ widths }}" as="w" hint-placeholder-count="5"><button onClick="{{ w.pick }}" aria-pressed="{{ w.on }}" style="min-width:44px;height:38px;padding:0 12px;border:0;border-radius:999px;background:{{ w.bg }};color:{{ w.fg }};font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer">{{ w.label }}</button></sc-for></div>
+      </div>
+    </sc-if>
+  </header>
+
+  <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:var(--t3)">Loading library…</div></sc-if>
+
+
+  <sc-for list="{{ variants }}" as="v" hint-placeholder-count="0">
+    <section style="display:flex;flex-direction:column;min-width:0;border:1px solid var(--b0);border-radius:16px;overflow:hidden;background:var(--c0)">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:clamp(.75rem,2vw,.875rem) clamp(1rem,3vw,1.125rem);border-bottom:1px solid var(--b0)">
+        <span style="display:flex;flex-direction:column;gap:2px;flex:1 1 200px;min-width:0"><span style="font-size:15px;font-weight:600;letter-spacing:-0.01em">{{ v.name }}</span><sc-if value="{{ v.note }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;line-height:1.45;color:var(--t3)">{{ v.note }}</span></sc-if></span>
+        <span style="display:flex;gap:8px;flex-wrap:wrap">
+          <sc-if value="{{ v.hasCode }}" hint-placeholder-val="{{ true }}"><sc-if value="{{ v.hasJsx }}" hint-placeholder-val="{{ false }}"><button onClick="{{ v.lang }}" style="min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--b3);background:transparent;color:var(--t1);font-size:12px;cursor:pointer;white-space:nowrap" style-hover="background:var(--c2)">{{ v.langLbl }}</button></sc-if>
+          <button onClick="{{ v.toggle }}" style="min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--b3);background:transparent;color:var(--t1);font-size:12px;cursor:pointer;white-space:nowrap" style-hover="background:var(--c2)">{{ v.codeLbl }}</button>
+          <button onClick="{{ v.copy }}" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--cta);color:#FFFFFF;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap" style-hover="filter:brightness(1.08)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h11v11H9zM5 15H4V4h11v1"></path></svg>{{ v.copyLbl }}</button>
+        </sc-if></span>
+      </div>
+      <div style="padding:{{ v.pad }};background:{{ v.bg }};overflow:hidden">{{ v.preview }}</div>
+      <sc-if value="{{ v.codeOpen }}" hint-placeholder-val="{{ true }}"><pre style="margin:0;max-height:min(320px,50vh);overflow:auto;padding:16px clamp(1rem,3vw,1.125rem);border-top:1px solid var(--b0);background:var(--c1);font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6;color:var(--t1);white-space:pre;tab-size:2">{{ v.code }}</pre></sc-if>
+    </section>
+  </sc-for>
+
+  <sc-if value="{{ hasCss }}" hint-placeholder-val="{{ false }}">
+    <section style="display:flex;flex-direction:column;min-width:0;border:1px solid var(--b0);border-radius:16px;overflow:hidden;background:var(--c0)">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:clamp(.75rem,2vw,.875rem) clamp(1rem,3vw,1.125rem);border-bottom:1px solid var(--b0)"><span style="flex:1 1 200px;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">CSS</span><span style="font-size:12px;color:var(--t3)">Included in components.css. Uses tokens.css variables only.</span></span><button onClick="{{ copyCss }}" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--b3);background:transparent;color:var(--t0);font-size:12px;font-weight:500;cursor:pointer" style-hover="background:var(--c2)">{{ cssLbl }}</button></div>
+      <pre style="margin:0;max-height:min(420px,60vh);overflow:auto;padding:16px clamp(1rem,3vw,1.125rem);background:var(--c1);font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6;color:var(--t1);white-space:pre">{{ pageCss }}</pre>
+    </section>
+  </sc-if>
+
+  <nav style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:12px">
+    <button onClick="{{ prev.go }}" style="display:{{ prev.d }};align-items:center;justify-content:center;gap:8px;line-height:1;min-height:44px;max-width:100%;padding:0 18px;border-radius:999px;border:1px solid var(--b3);background:transparent;color:var(--t0);font-size:13px;cursor:pointer;white-space:nowrap" style-hover="background:var(--c2)">← {{ prev.label }}</button><span style="flex:1"></span>
+    <button onClick="{{ next.go }}" style="display:{{ next.d }};align-items:center;justify-content:center;gap:8px;line-height:1;min-height:44px;max-width:100%;padding:0 18px;border-radius:999px;border:1px solid var(--b3);background:transparent;color:var(--t0);font-size:13px;cursor:pointer;white-space:nowrap" style-hover="background:var(--c2)">{{ next.label }} →</button>
+  </nav>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark'|'light'&quot;}}">
+class Component extends DCLogic {
+  state = { lib: null, page: localStorage.getItem('awds2-page') || 'overview', light: false, q: '', closed: {}, hide: {}, jsx: {}, copied: null, w: window.innerWidth, navOpen: false, pw: localStorage.getItem('awds2-pw') || 'fill' };
+  async componentDidMount() {
+    this.onResize = () => this.setState({ w: window.innerWidth });
+    this.onKey = e => { if (e.key === 'Escape' && this.state.navOpen) this.setState({ navOpen: false }); };
+    window.addEventListener('resize', this.onResize); window.addEventListener('keydown', this.onKey);
+    while (!window.AvWebDS) await new Promise(r => setTimeout(r, 40));
+    const L0 = window.AvWebDS;
+    // the shell itself gets tokens + doc styles + component classes without the global rules (those only run inside frames)
+    const safe = L0.COMP_CSS.replace(/(^|\n):focus-visible\{[^}]*\}/g, '').replace(/input:focus-visible,textarea:focus-visible,select:focus-visible\{[^}]*\}/g, '').replace(/\[data-rv\][^{]*\{[^}]*\}/g, '').replace(/@media \(max-width:760px\)\{\[data-rv\][^}]*\}\}/g, '').replace(/@media \(max-width:640px\)\{\[data-m2l\][^}]*\}\}/g, '');
+    let el = document.getElementById('awds2-lib'); if (!el) { el = document.createElement('style'); el.id = 'awds2-lib'; document.head.appendChild(el); }
+    el.textContent = L0.TOK_CSS + '\n' + safe + '\n' + L0.DOC_CSS;
+    const base = new URL('.', location.href).href;
+    const head = '<!DOCTYPE html><html><head><meta charset="utf-8"><base href="' + base + '"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Zen+Dots&display=swap"><style>' + L0.TOK_CSS + '\n' + L0.SCALE_CSS + '\n' + L0.COMP_CSS + '\nhtml,body{margin:0;background:transparent}body{font-family:var(--aw-font);-webkit-font-smoothing:antialiased}</style></head><body class="aw-root">';
+    const tail = '<script>(function(){var a=document.querySelectorAll("a[href]");for(var i=0;i<a.length;i++)a[i].addEventListener("click",function(e){e.preventDefault()});var f=document.querySelectorAll("form");for(var j=0;j<f.length;j++)f[j].addEventListener("submit",function(e){e.preventDefault()});})();<\/script></body></html>';
+    const groups = L0.GROUPS.map(g => ({ ...g, pages: g.pages.map(p => ({ ...p, group: g.label })) }));
+    this.setState({ lib: { groups, head, tail, compCss: L0.COMP_CSS, tokCss: L0.TOK_CSS + '\n' + L0.SCALE_CSS, json: L0.TOKENS_JSON, ver: L0.VERSION } });
+    this.applyTheme();
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); window.removeEventListener('keydown', this.onKey); (this._ros || []).forEach(r => r.disconnect()); }
+  componentDidUpdate() { this.applyTheme(); }
+  applyTheme() { const l = (this.props.theme === 'light') !== this.state.light, t = l ? 'light' : 'dark'; if (document.documentElement.getAttribute('data-theme') !== t) document.documentElement.setAttribute('data-theme', t); }
+  copy(text, key) { try { navigator.clipboard.writeText(text); } catch (e) {} this.setState({ copied: key }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ copied: null }), 1400); }
+  dl(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type || 'text/css' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
+  go(id) { localStorage.setItem('awds2-page', id); this.setState({ page: id, navOpen: false }); window.scrollTo(0, 0); }
+  fit(ifr) {
+    // size the frame to its content; content height is read inside the frame and kept in step as it changes
+    if (!ifr || ifr._fitted) return; ifr._fitted = true;
+    const set = () => { try { const d = ifr.contentDocument; if (!d || !d.body) return; const z = parseFloat(d.defaultView.getComputedStyle(d.documentElement).zoom) || 1; const h = Math.ceil(d.body.scrollHeight * z); ifr.style.height = Math.max(40, h) + 'px'; ifr.dataset.h = d.body.scrollHeight + '|' + z + '|' + Math.round(d.body.getBoundingClientRect().height); } catch (e) {} };
+    const on = () => { set(); try { const ro = new ifr.contentWindow.ResizeObserver(set); ro.observe(ifr.contentDocument.body); (this._ros = this._ros || []).push(ro); ifr.contentDocument.addEventListener('toggle', set, true); } catch (e) {} setTimeout(set, 300); setTimeout(set, 1200); };
+    if (ifr.contentDocument && ifr.contentDocument.readyState === 'complete' && ifr.contentDocument.body && ifr.contentDocument.body.childElementCount) on(); else ifr.addEventListener('load', on);
+  }
+  frame(L, html, key, W, scale, label) {
+    const doc = L.head + html + L.tail;
+    return React.createElement('div', { key: key + W, style: { display: 'flex', flexDirection: 'column', gap: '6px', minWidth: 0 } },
+      label ? React.createElement('span', { style: { fontFamily: "'JetBrains Mono',monospace", fontSize: '10px', letterSpacing: '.12em', color: 'var(--t4)' } }, label) : null,
+      React.createElement('div', { style: { width: Math.round(W * scale) + 'px', maxWidth: '100%', overflow: 'hidden' } },
+        React.createElement('iframe', { srcDoc: doc, title: 'Preview at ' + W + 'px', loading: 'lazy', ref: r => this.fit(r), style: { display: 'block', width: W + 'px', height: '200px', border: 0, background: 'transparent', colorScheme: 'light', zoom: scale } })));
+  }
+  renderVals() {
+    const S = this.state, L = S.lib, isL = (this.props.theme === 'light') !== S.light, narrow = S.w < 960;
+    const sbW = narrow ? 0 : Math.max(240, Math.min(272, S.w * 0.22));
+    const avail = Math.max(260, Math.min(1180, S.w - sbW) - 2 * Math.max(16, Math.min(48, S.w * 0.04)) - 2 * Math.max(16, Math.min(32, S.w * 0.04)) - 4);
+    const base = { q: S.q, onQ: e => this.setState({ q: e.target.value }), toggleTheme: () => this.setState({ light: !S.light }), themeLabel: isL ? 'Dark mode' : 'Light mode',
+      narrow, navOpen: S.navOpen, scrim: narrow && S.navOpen, shellDir: narrow ? 'column' : 'row', ver: L ? L.ver : '2.0',
+      openNav: () => this.setState({ navOpen: true }), closeNav: () => this.setState({ navOpen: false }),
+      sb: narrow ? { pos: 'fixed', w: 'min(300px, 86vw)', tf: S.navOpen ? 'none' : 'translateX(-105%)', sh: S.navOpen ? '-24px 0 60px rgba(0,0,0,.35)' : 'none' } : { pos: 'sticky', w: 'clamp(240px, 22vw, 272px)', tf: 'none', sh: 'none' } };
+    const PW = [['fill', 'Fill'], ['1920', '1920'], ['1440', '1440'], ['1024', '1024'], ['768', '768'], ['430', '430'], ['375', '375'], ['320', '320'], ['all', 'All']];
+    base.widths = PW.map(([id, label]) => ({ label, on: S.pw === id, pick: () => { localStorage.setItem('awds2-pw', id); this.setState({ pw: id }); }, bg: S.pw === id ? 'var(--t0)' : 'transparent', fg: S.pw === id ? 'var(--bg)' : 'var(--t2)' }));
+    if (!L) return { ...base, loading: true, nav: [], page: { group: 'Start here', label: 'Website design system', desc: '', count: '' }, variants: [], hasFrames: false, hasCss: false, pageCss: '', cssLbl: '', copyCss: () => {}, prev: { d: 'none', label: '', go: () => {} }, next: { d: 'none', label: '', go: () => {} }, dlTokens: () => {}, dlComponents: () => {}, dlJson: () => {} };
+    const all = L.groups.flatMap(g => g.pages);
+    const cnt = p => (p.variants || []).length;
+    const page = all.find(p => p.id === S.page) || all[0], idx = all.indexOf(page), q = S.q.trim().toLowerCase();
+    const nav = L.groups.map(g => { const items = g.pages.filter(p => !q || p.label.toLowerCase().includes(q) || g.label.toLowerCase().includes(q)); const dflt = !(g.label === 'Page-by-page documentation' && !g.pages.includes(page)); const open = !!q || (S.closed[g.label] === undefined ? dflt : !S.closed[g.label]); return { label: g.label, ic: g.ic, count: g.pages.length, open, toggle: () => this.setState(s => ({ closed: { ...s.closed, [g.label]: open } })), items: items.map(p => { const a = p.id === page.id; return { label: p.label, count: cnt(p), cur: a ? 'page' : 'false', go: () => this.go(p.id), bg: a ? 'linear-gradient(90deg,rgba(31,221,255,.12),rgba(31,221,255,.02))' : 'transparent', sh: a ? 'inset 0 0 0 1px rgba(31,221,255,.22)' : 'none', fg: a ? 'var(--t0)' : 'var(--t2)', fw: a ? 600 : 400 }; }) }; }).filter(g => g.items.length);
+    const variants = (page.variants || []).map((v, i) => {
+      const key = page.id + '-' + i, isJsx = !!(v.jsx && S.jsx[key]), code = ((isJsx ? v.jsx : v.code) || v.html).trim(), hidden = S.hide[key] != null ? S.hide[key] : true;
+      let preview;
+      if (v.frame) {
+        if (S.pw === 'all') { const ws = [1440, 768, 375], sc = Math.min(1, (avail - 32) / ws.reduce((a, b) => a + b, 0)); preview = React.createElement('div', { style: { display: 'flex', gap: '16px', alignItems: 'flex-start', overflow: 'hidden' } }, ws.map(W => this.frame(L, v.html, key, W, sc, W + 'px'))); }
+        else { const W = S.pw === 'fill' ? Math.round(avail) : +S.pw, sc = Math.min(1, avail / W); preview = React.createElement('div', { style: { display: 'flex', justifyContent: 'center' } }, this.frame(L, v.html, key, W, sc, S.pw === 'fill' ? '' : W + 'px' + (sc < 1 ? ' · shown at ' + Math.round(sc * 100) + '%' : ''))); }
+      } else preview = React.createElement('div', { key: key, className: 'aw-root', dangerouslySetInnerHTML: { __html: v.html } });
+      const hasCode = !!v.frame || !!(v.code && v.code.trim());
+      return { name: v.name, note: v.note || false, code, hasCode, codeOpen: hasCode && !hidden, showCode: !hidden, codeLbl: hidden ? 'Show code' : 'Hide code', copyLbl: S.copied === key ? 'Copied' : 'Copy code', copy: () => this.copy(code, key), toggle: () => this.setState(s => ({ hide: { ...s.hide, [key]: !hidden } })),
+        hasJsx: !!v.jsx, langLbl: isJsx ? 'View HTML' : 'View React', lang: () => this.setState(s => ({ jsx: { ...s.jsx, [key]: !isJsx }, hide: { ...s.hide, [key]: false } })),
+        pad: v.frame ? 'clamp(1rem,4vw,2rem)' : 'clamp(.75rem,3vw,1.25rem)', bg: v.frame ? 'var(--bg)' : 'var(--c0)', preview };
+    });
+    const nb = p => p ? { label: p.label, go: () => this.go(p.id), d: 'inline-flex' } : { label: '', go: () => {}, d: 'none' };
+    return { ...base, loading: false, nav, variants, hasFrames: (page.variants || []).some(v => v.frame),
+      page: { group: page.group, label: page.label, desc: page.desc, count: cnt(page) + (cnt(page) === 1 ? ' block' : ' blocks') },
+      hasCss: !!page.css, pageCss: page.css || '', cssLbl: S.copied === 'css' ? 'Copied' : 'Copy CSS', copyCss: () => this.copy(page.css, 'css'),
+      prev: nb(all[idx - 1]), next: nb(all[idx + 1]),
+      dlTokens: () => this.dl('tokens.css', L.tokCss), dlComponents: () => this.dl('components.css', L.compCss), dlJson: () => this.dl('tokens.json', L.json, 'application/json') };
+  }
+}
+</script>
+</body>
+</html>
