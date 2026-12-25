@@ -2,7 +2,7 @@
 
 The single source of truth for the avistar.ai website: tokens, components, sections, page templates and every page, with code and previews at every screen size. The dashboard has its own system.
 
-Live: deployed on Vercel from `main`.
+Live: https://avistar-designsystem.vercel.app (deployed by Vercel on every push to `main`).
 
 ## What is here
 
