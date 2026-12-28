@@ -11,6 +11,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Avistar Website Design System</title><meta name="description" content="Tokens, components, sections and every page of avistar.ai, with code and previews at every screen size."><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <script src="ds/web-lib.js?v=2"></script>
+<script src="ds/av-tsx.js?v=1"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Zen+Dots&display=swap" rel="stylesheet">
 <style>:root{--bg:#0B0B0C;--c0:#0F0F11;--c1:#121214;--c2:#141416;--c3:#18181B;--b0:#1E1E21;--b1:#232326;--b3:#2A2A2E;--b4:#3A3A40;--t4:#5A5955;--t3:#7A7874;--t2:#A3A19C;--t1:#D9D7D2;--t0:#F2F2F0;--ion:#1FDDFF;--cta:#FF4B1F;--hdr:rgba(11,11,12,.86);color-scheme:dark}:root[data-theme="light"]{--bg:#F4F2EE;--c0:#FFFFFF;--c1:#FAF9F7;--c2:#F3F1ED;--c3:#EDEBE7;--b0:#E6E4E0;--b1:#DFDDD9;--b3:#D4D2CE;--b4:#BDBBB7;--t4:#6E6C68;--t3:#5E5D59;--t2:#454440;--t1:#2A2A2C;--t0:#141414;--ion:#006A82;--cta:#141414;--hdr:rgba(244,242,238,.86);color-scheme:light}html,body{margin:0;background:var(--bg);color:var(--t0);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}*{box-sizing:border-box}a{color:var(--t0)}a:hover{color:var(--ion)}input,button{font:inherit}img{max-width:100%}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--b0);border-radius:10px}</style>
 </helmet>
@@ -40,6 +41,7 @@
   <div style="display:flex;flex-direction:column;gap:2px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--b0);flex-shrink:0">
     <button onClick="{{ dlTokens }}" style="display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--t2);font-size:13px;cursor:pointer;text-align:left" style-hover="background:var(--c2);color:var(--t0)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"></path></svg>tokens.css</button>
     <button onClick="{{ dlComponents }}" style="display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--t2);font-size:13px;cursor:pointer;text-align:left" style-hover="background:var(--c2);color:var(--t0)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"></path></svg>components.css</button>
+    <button onClick="{{ dlTsx }}" style="display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--t2);font-size:13px;cursor:pointer;text-align:left" style-hover="background:var(--c2);color:var(--t0)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"></path></svg>components.tsx</button>
     <button onClick="{{ dlJson }}" style="display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--t2);font-size:13px;cursor:pointer;text-align:left" style-hover="background:var(--c2);color:var(--t0)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"></path></svg>tokens.json</button>
     <button onClick="{{ toggleTheme }}" style="display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--t2);font-size:13px;cursor:pointer;text-align:left" style-hover="background:var(--c2);color:var(--t0)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>{{ themeLabel }}</button>
   </div>
@@ -92,7 +94,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark'|'light'&quot;}}">
 class Component extends DCLogic {
-  state = { lib: null, page: localStorage.getItem('awds2-page') || 'overview', light: false, q: '', closed: {}, hide: {}, jsx: {}, copied: null, w: window.innerWidth, navOpen: false, pw: localStorage.getItem('awds2-pw') || 'fill' };
+  state = { lib: null, page: localStorage.getItem('awds2-page') || 'overview', light: false, q: '', closed: {}, hide: {}, jsx: {}, copied: null, fmt: localStorage.getItem('awds2-fmt') || 'tsx', w: window.innerWidth, navOpen: false, pw: localStorage.getItem('awds2-pw') || 'fill' };
   async componentDidMount() {
     this.onResize = () => this.setState({ w: window.innerWidth });
     this.onKey = e => { if (e.key === 'Escape' && this.state.navOpen) this.setState({ navOpen: false }); };
@@ -140,22 +142,22 @@ class Component extends DCLogic {
       sb: narrow ? { pos: 'fixed', w: 'min(300px, 86vw)', tf: S.navOpen ? 'none' : 'translateX(-105%)', sh: S.navOpen ? '-24px 0 60px rgba(0,0,0,.35)' : 'none' } : { pos: 'sticky', w: 'clamp(240px, 22vw, 272px)', tf: 'none', sh: 'none' } };
     const PW = [['fill', 'Fill'], ['1920', '1920'], ['1440', '1440'], ['1024', '1024'], ['768', '768'], ['430', '430'], ['375', '375'], ['320', '320'], ['all', 'All']];
     base.widths = PW.map(([id, label]) => ({ label, on: S.pw === id, pick: () => { localStorage.setItem('awds2-pw', id); this.setState({ pw: id }); }, bg: S.pw === id ? 'var(--t0)' : 'transparent', fg: S.pw === id ? 'var(--bg)' : 'var(--t2)' }));
-    if (!L) return { ...base, loading: true, nav: [], page: { group: 'Start here', label: 'Website design system', desc: '', count: '' }, variants: [], hasFrames: false, hasCss: false, pageCss: '', cssLbl: '', copyCss: () => {}, prev: { d: 'none', label: '', go: () => {} }, next: { d: 'none', label: '', go: () => {} }, dlTokens: () => {}, dlComponents: () => {}, dlJson: () => {} };
+    if (!L) return { ...base, loading: true, nav: [], page: { group: 'Start here', label: 'Website design system', desc: '', count: '' }, variants: [], hasFrames: false, hasCss: false, pageCss: '', cssLbl: '', copyCss: () => {}, prev: { d: 'none', label: '', go: () => {} }, next: { d: 'none', label: '', go: () => {} }, dlTokens: () => {}, dlComponents: () => {}, dlTsx: () => {}, dlJson: () => {} };
     const all = L.groups.flatMap(g => g.pages);
     const cnt = p => (p.variants || []).length;
     const page = all.find(p => p.id === S.page) || all[0], idx = all.indexOf(page), q = S.q.trim().toLowerCase();
     const nav = L.groups.map(g => { const items = g.pages.filter(p => !q || p.label.toLowerCase().includes(q) || g.label.toLowerCase().includes(q)); const dflt = !(g.label === 'Page-by-page documentation' && !g.pages.includes(page)); const open = !!q || (S.closed[g.label] === undefined ? dflt : !S.closed[g.label]); return { label: g.label, ic: g.ic, count: g.pages.length, open, toggle: () => this.setState(s => ({ closed: { ...s.closed, [g.label]: open } })), items: items.map(p => { const a = p.id === page.id; return { label: p.label, count: cnt(p), cur: a ? 'page' : 'false', go: () => this.go(p.id), bg: a ? 'linear-gradient(90deg,rgba(31,221,255,.12),rgba(31,221,255,.02))' : 'transparent', sh: a ? 'inset 0 0 0 1px rgba(31,221,255,.22)' : 'none', fg: a ? 'var(--t0)' : 'var(--t2)', fw: a ? 600 : 400 }; }) }; }).filter(g => g.items.length);
     const variants = (page.variants || []).map((v, i) => {
-      const key = page.id + '-' + i, isJsx = !!(v.jsx && S.jsx[key]), code = ((isJsx ? v.jsx : v.code) || v.html).trim(), hidden = S.hide[key] != null ? S.hide[key] : true;
+      const key = page.id + '-' + i, html = ((v.code || v.html) || '').trim(), isTsx = S.fmt === 'tsx' && !!window.AvTSX && !!html, isJsx = false, code = isTsx ? window.AvTSX.convert(html, page.label, v.name) : html, hidden = S.hide[key] != null ? S.hide[key] : true;
       let preview;
       if (v.frame) {
         if (S.pw === 'all') { const ws = [1440, 768, 375], sc = Math.min(1, (avail - 32) / ws.reduce((a, b) => a + b, 0)); preview = React.createElement('div', { style: { display: 'flex', gap: '16px', alignItems: 'flex-start', overflow: 'hidden' } }, ws.map(W => this.frame(L, v.html, key, W, sc, W + 'px'))); }
         else if (v.fw) { const W = v.fw, sc = Math.min(1, avail / W); preview = React.createElement('div', { style: { display: 'flex', justifyContent: 'center' } }, this.frame(L, v.html, key, W, sc, W + 'px (fixed)')); }
         else { const W = S.pw === 'fill' ? Math.round(avail) : +S.pw, sc = Math.min(1, avail / W); preview = React.createElement('div', { style: { display: 'flex', justifyContent: 'center' } }, this.frame(L, v.html, key, W, sc, S.pw === 'fill' ? '' : W + 'px' + (sc < 1 ? ' · shown at ' + Math.round(sc * 100) + '%' : ''))); }
       } else preview = React.createElement('div', { key: key, className: 'aw-root', dangerouslySetInnerHTML: { __html: v.html } });
-      const hasCode = !!v.frame || !!(v.code && v.code.trim());
+      const hasCode = !!html;
       return { name: v.name, note: v.note || false, code, hasCode, codeOpen: hasCode && !hidden, showCode: !hidden, codeLbl: hidden ? 'Show code' : 'Hide code', copyLbl: S.copied === key ? 'Copied' : 'Copy code', copy: () => this.copy(code, key), toggle: () => this.setState(s => ({ hide: { ...s.hide, [key]: !hidden } })),
-        hasJsx: !!v.jsx, langLbl: isJsx ? 'View HTML' : 'View React', lang: () => this.setState(s => ({ jsx: { ...s.jsx, [key]: !isJsx }, hide: { ...s.hide, [key]: false } })),
+        hasJsx: true, langLbl: isTsx ? 'TSX' : 'HTML', lang: () => { const f = S.fmt === 'tsx' ? 'html' : 'tsx'; try { localStorage.setItem('awds2-fmt', f); } catch (e) {} this.setState(s => ({ fmt: f, hide: { ...s.hide, [key]: false } })); },
         pad: v.frame ? 'clamp(1rem,4vw,2rem)' : 'clamp(.75rem,3vw,1.25rem)', bg: v.frame ? 'var(--bg)' : 'var(--c0)', preview };
     });
     const nb = p => p ? { label: p.label, go: () => this.go(p.id), d: 'inline-flex' } : { label: '', go: () => {}, d: 'none' };
@@ -163,7 +165,7 @@ class Component extends DCLogic {
       page: { group: page.group, label: page.label, desc: page.desc, count: cnt(page) + (cnt(page) === 1 ? ' block' : ' blocks') },
       hasCss: !!page.css, pageCss: page.css || '', cssLbl: S.copied === 'css' ? 'Copied' : 'Copy CSS', copyCss: () => this.copy(page.css, 'css'),
       prev: nb(all[idx - 1]), next: nb(all[idx + 1]),
-      dlTokens: () => this.dl('tokens.css', L.tokCss), dlComponents: () => this.dl('components.css', L.compCss), dlJson: () => this.dl('tokens.json', L.json, 'application/json') };
+      dlTokens: () => this.dl('tokens.css', L.tokCss), dlComponents: () => this.dl('components.css', L.compCss), dlTsx: () => this.dl('components.tsx', window.AvTSX.bundle(L.groups.flatMap(g => g.pages.flatMap(p => (p.variants || []).map(v => ({ html: ((v.code || v.html) || '').trim(), page: p.label, variant: v.name })))).filter(x => x.html)), 'text/plain'), dlJson: () => this.dl('tokens.json', L.json, 'application/json') };
   }
 }
 </script>
